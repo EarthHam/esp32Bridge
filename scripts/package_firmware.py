@@ -51,7 +51,7 @@ def main():
         "ota_0": (0, 0x10, 0x820000, 0x200000, 0), "ota_1": (0, 0x11, 0xa20000, 0x200000, 0),
     }:
         raise SystemExit("Compiled partition table does not match the supported s3-16m-v1 layout")
-    name = f"esp32-aioc-{version}-web-flash"
+    name = f"esp32Bridge-{version}-web-flash"
     releases = root / "artifacts/releases"
     releases.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=releases) as temporary:
@@ -70,7 +70,7 @@ def main():
                 or data[0x10000 + len(image):] != b"\xff" * (0x1000000 - 0x10000 - len(image))):
             raise SystemExit("Merged image verification failed")
         shutil.copyfile(signed, folder / "ota.signed.bin")
-        (folder / "README.txt").write_text(f"""ESP32-S3 AIOC / cloudSat 网页烧录包
+        (folder / "README.txt").write_text(f"""esp32Bridge / ESP32-S3 AIOC 网页烧录包
 版本：{version}；目标：ESP32-S3，16 MB Flash，优先使用 N16R8 的八线 PSRAM 存放音频播放和蓝牙缓冲。
 
 一、清空后安装或恢复出厂

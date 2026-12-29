@@ -1,13 +1,23 @@
-# ESP32-S3 / AIOC 独立管理固件
+# esp32Bridge
+
+[简体中文](README.md) | [English](README.en.md)
+
+ESP32-S3 / AIOC 独立管理固件
 
 本仓库是独立 ESP-IDF 5.5.0 工程，面向 ESP32-S3 N16R8。
-源码仓库：https://github.com/EarthHam/esp32Aioc 。
-固件下载：https://github.com/EarthHam/esp32Aioc/releases 。
+源码仓库：[EarthHam/esp32Bridge](https://github.com/EarthHam/esp32Bridge)。
+固件下载：[Releases](https://github.com/EarthHam/esp32Bridge/releases)。
 面向本次 ESP32-S3 N16R8，实现离线网页管理、2.4 GHz 配网、单份即生效配置、
 签名 OTA，以及 cloudSat v2 的音频和串口转发。实施约束见 [功能计划](FEATURE_PLAN.md)，
 实际验收状态见 [管理功能验收记录](MANAGEMENT_VALIDATION.md) 和历史 [USB 验证记录](VALIDATION.md)。
 
 WROOM 工程及 Star 联调测试继续保留在 Star 仓库；此仓库仅包含 ESP32-S3 工程及其构建、验证工具。
+
+## 视频演示
+
+[![在 YouTube 观看 esp32Bridge 视频](https://img.youtube.com/vi/S2mv4zNNeiw/hqdefault.jpg)](https://youtu.be/S2mv4zNNeiw)
+
+[点击在 YouTube 播放视频](https://youtu.be/S2mv4zNNeiw)。
 
 ## 使用
 
@@ -227,7 +237,7 @@ KISS 使用已认证的 `ws://设备地址:18080/serial/radio`，二进制内容
 ### 构建和签名
 
 ```sh
-cd /Users/liuyinglong/WebstormProjects/esp32Aioc
+cd /Users/liuyinglong/WebstormProjects/esp32Bridge
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 npm --prefix ui ci
@@ -241,6 +251,7 @@ PLATFORMIO_CORE_DIR="$PWD/.platformio" .venv/bin/pio run
 构建自动打包 Vue 单页、gzip 压缩并嵌入应用，不依赖 CDN 或网络资源。
 使用本地 `ui` 的 Vite，主题样式位于 `ui/src/style.scss`，主题变量保存在本仓库的 `ui/src/v.scss`（迁移自 Star，保持原值）。正式升级文件为
 `.pio/build/esp32s3/firmware.signed.bin`；`firmware.bin` 是未签名的中间产物，不能用于网页升级。
+仓库和发布包已更名为 `esp32Bridge`；固件内部工程标识仍为 `cloudsat_aioc_validation`，用于兼容已有设备的签名 OTA 校验。
 固定 PlatformIO espressif32 6.12.0，N16R8 使用 40 MHz 八线 PSRAM，仅供显式申请的缓冲使用。
 
 采用 SDK RSA-3072 软件签名校验，升级信任锚取自运行镜像的签名；
@@ -283,7 +294,7 @@ PLATFORMIO_CORE_DIR="$PWD/.platformio" .venv/bin/pio run
 COM 命令：`status`、`usb-list`、`capture`、`duplex`、`stop`、`serial-config`、
 `network-status`、`setup-info`、`setup-ap`、`preserve-check`、`help`。
 `preserve-check` 只读计算原 NVS/VFS 的 SHA-256；`recover-config` 清除本应用配置及管理员信息并重启，
-只在需要恢复管理访问时手动使用。未核实按键接线，首版未绑定恢复按键。
+只在需要恢复管理访问时手动使用。BOOT 长按恢复出厂的接线与操作见上文“板载灯与恢复出厂”。
 
 ## 验证工具
 

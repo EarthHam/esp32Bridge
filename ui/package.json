@@ -1,5 +1,5 @@
 {
-  "name": "esp32-aioc-management",
+  "name": "esp32-bridge-management",
   "private": true,
   "version": "1.0.0",
   "type": "module",
