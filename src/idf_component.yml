@@ -1,0 +1,2 @@
+dependencies:
+  espressif/usb_host_ch34x_vcp: "==2.2.1"
