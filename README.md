@@ -239,7 +239,7 @@ PLATFORMIO_CORE_DIR="$PWD/.platformio" .venv/bin/pio run
 ```
 
 构建自动打包 Vue 单页、gzip 压缩并嵌入应用，不依赖 CDN 或网络资源。
-使用本地 `ui` 的 Vite，主题样式位于 `ui/src/style.scss`。正式升级文件为
+使用本地 `ui` 的 Vite，主题样式位于 `ui/src/style.scss`，主题变量保存在本仓库的 `ui/src/v.scss`（迁移自 Star，保持原值）。正式升级文件为
 `.pio/build/esp32s3/firmware.signed.bin`；`firmware.bin` 是未签名的中间产物，不能用于网页升级。
 固定 PlatformIO espressif32 6.12.0，N16R8 使用 40 MHz 八线 PSRAM，仅供显式申请的缓冲使用。
 

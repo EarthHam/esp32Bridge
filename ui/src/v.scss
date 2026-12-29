@@ -1,0 +1,29 @@
+$border: #E3E8EE;
+$bgColor: #F6F8FA;
+$white: #FFF;
+$gray: #667085;
+
+$warningColor: #C83F32;
+$pendingColor: #B7791F;
+$orange: #D98216;
+$yellow: #F5C842;
+$blue: #2F9DCC;
+$warningLiteBg: rgba(200, 63, 50, .08);
+$fontColor: #414A59;
+$grayLiteBg: #EEF1F4;
+$textRegular: #667085;
+$keyColor: #202733;
+$primary: #137A55;
+$primaryLiteBg: rgba(19, 122, 85, .1);
+
+$phoneMaxSize: 1000px;
+$sideSize: 15px;
+$centerWidth: 1000px;
+$mainViewWidth: 690px;
+$asideViewWidth: 300px;
+
+//计算实际大小
+@function px($px) {
+	$t: 2*$px;
+	@return unquote($t + 'rpx')
+}
